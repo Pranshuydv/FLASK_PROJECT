@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-8 rounded shadow">
+    <h2 class="text-2xl font-bold mb-6">Your Todos</h2>
+    <form method="POST" class="mb-6">
+        <input type="text" name="content" placeholder="New Task" class="w-full mb-4 p-2 border rounded">
+        <button type="submit" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Add Task</button>
+    </form>
+
+    <ul>
+        {% for todo in todos %}
+            <li class="flex justify-between mb-2 p-2 border rounded">
+                {{ todo.content }}
+                <a href="{{ url_for('todoEdit', id=todo.id) }}" class="text-grey-600 hover:underline">Edit</a>
+                <a href="{{ url_for('delete', id=todo.id) }}" class="text-red-600 hover:underline">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
