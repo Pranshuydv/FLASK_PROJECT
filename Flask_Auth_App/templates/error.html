@@ -1,0 +1,8 @@
+{% if message %}
+  <div class="mb-4 p-4 rounded bg-red-100 border border-red-300 text-red-700">
+    <h2 class="font-semibold">{{ message }}</h2>
+    {% if description %}
+      <p class="text-sm mt-1">{{ description }}</p>
+    {% endif %}
+  </div>
+{% endif %}
